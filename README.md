@@ -1,5 +1,7 @@
 ## Community
-Questions, help, benchmarks and news: [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)]([https://discord.gg/J9w8yJfNp])
+Questions, help, benchmarks and news: [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/NxTvFBydUS)
+
+**Discord:** https://discord.gg/NxTvFBydUS
 
 # GL0KK
 
