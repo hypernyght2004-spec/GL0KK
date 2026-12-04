@@ -1,3 +1,6 @@
+## Community
+Questions, help, benchmarks and news: [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)]([https://discord.gg/J9w8yJfNp])
+
 # GL0KK
 
 GL0KK is a Windows launcher for **foxhound**, the layer that runs your own copy of the game's Xbox Series version on a PC.
