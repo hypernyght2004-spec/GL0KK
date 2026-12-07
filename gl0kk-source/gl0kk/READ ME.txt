@@ -1,0 +1,239 @@
+GL0KK + foxhound
+================
+
+What is this?
+  GL0KK is a game launcher for foxhound. foxhound runs your own copy of the game on the PC.
+  GAME FILES ARE NOT INCLUDED: you need your own copy of the game (the folder with its .exe).
+
+What you need
+  - Windows 11 or 10 (64-bit), a CPU with AVX2, an SSD
+  - 32 GB of RAM or more; let Windows manage the page file (the default)
+  - a graphics card with 12 GB or more (best: AMD Radeon RX 9000 for FSR 4, or an NVIDIA
+    GeForce RTX for DLSS)
+  - your own copy of the game, in the version foxhound supports (the same one as the person
+    you got this package from)
+
+Install
+  1. Unpack the folder GL0KK-foxhound from the ZIP anywhere, e.g. to C:\Games.
+     Keep everything together: GL0KK.exe, victory.exe and the folder fidelityfx.
+  2. Start GL0KK.exe. On the first start, pick the game's folder (the one with its .exe).
+     GL0KK puts a "GL0KK" shortcut on the desktop.
+  3. On the home page, click the quick profile "Stream 30+": AMD FSR 4 upscales the picture,
+     and frame generation shows twice as many frames.
+  4. PLAY. On the very first start the shaders are translated: a few minutes, only once (and
+     once after each new victory.exe).
+
+In the game
+  F1            Pause menu: back, restart, quit, list of keys, mouse sensitivity
+  Ctrl+Alt+M    Marker in the recording (shows up in the report later)
+  Keyboard and mouse: GL0KK sets the "PC layout" once for everyone who never changed the keys
+  (Controls -> "Default" brings back Foxhound's old layout): the keys of GTA on PC
+  (WASD, Space jump, Ctrl crouch, F or E enter, R melee, Q cover, Tab weapons, Shift run,
+  C look behind, right mouse aim, left mouse shoot, M map, Esc pause; in a car W/S gas and
+  brake). In the game, keep the control scheme on "Standard". Without a controller connected
+  at the start, the game's hints show your keys; with one, the controller's buttons. A controller
+  works at the same time.
+
+New on 5 December 2026: GL0KK 1.3
+  - Far fewer stutters while playing, above all when shooting with a lot going on: a frame no
+    longer waits when the game puts together the textures of new people, and the layer makes
+    and cleans up its memory with far fewer waits. In sessions of shooting with the police in
+    a busy part of the city, frames over 0.1 s went from about 9 to about 3 per 1,000.
+  - Leaves and grass vanish far less often: the short flicker every few seconds is gone in
+    almost all of our test runs. The layer now reads the game's constant data where it lies,
+    instead of from a copy made for every submission.
+  - The game's threads are scheduled better: their priorities are capped and Windows picks
+    their processor cores (ideas from the Darner fork, GPL-3.0). The thread that feeds the
+    graphics card does about a fifth less work.
+  - Textures in the distance are sharper: the game's second texture-detail setting is now
+    used.
+  - Fewer short hangs on AMD cards: the pipelines the game builds for its effects are now
+    kept on disk and loaded the next time, also those with fixed samplers (about 2,300 that
+    were built again in every session; a frame could wait up to half a second for one).
+    NVIDIA cards keep building those, because their driver needs it.
+  - Shorter hangs when an effect shows up for the very first time (shooting, explosions): when
+    "Building pipelines" has run to its end, a frame waits at most a tenth of a second for an
+    effect to be built (before: up to half a second, often twice in a row), and the effect
+    shows up a moment later. In two ten-minute sessions of shooting, frames over 0.1 s went
+    from 8.7 to 6.9 per 1,000, and the longest from 0.62 to 0.48 s. When the step is skipped,
+    the game waits as before, so that the picture is complete again sooner.
+  - Fewer long frames when a lot of new things come into view (AMD cards): up to 512 command
+    lists may now be on their way to the graphics card instead of 256 (the game sends about
+    250 a frame), so a frame no longer waits up to half a second for the card to catch up.
+    Frames over 0.1 s went from 6.9 to 4.5 per 1,000 in a session of shooting.
+  - Far fewer long hangs when a lot of new things come into view (PCs with 24 GB of
+    RAM or more): the game asks for thousands of new buffers within a few frames, and the
+    layer now has 16,384 of them made ahead instead of 4,096 (about 1 GB more RAM), so far
+    fewer are made while a frame waits. In five-minute sessions of driving and shooting in a
+    busy part of the city, frames over 0.1 s went from about 15 to about 11 per 1,000, and
+    hangs of more than 0.3 s from 6-9 to 1-2 a session.
+  - Faster on processors with up to 16 threads (Ryzen 7 7800X3D and smaller): the layer's
+    helper threads no longer stay awake while a frame is sent, and leave those cores to the
+    game (about 5 % more fps in our tests). Bigger processors keep them awake.
+  - The log now says when the game waits for new graphics memory or for an effect to be
+    built, so the remaining hangs can be found and fixed.
+  - The first start after the update translates the shaders again and builds the pipelines
+    (once; about 15 to 20 minutes on a Ryzen 7 7800X3D). Please let "Building pipelines"
+    finish: when it is skipped, the game builds them while you play, and it stutters.
+  - If something looks wrong, these lines under More switches turn the changes off one by
+    one: TABLE_CB_RAW=0, TITLE_PRIORITY_MAX=off, TITLE_AFFINITY=keep, SECOND_BIAS=0,
+    LIBRARY_STATIC_SAMPLERS=0, PASSES_HOT=1, PIPELINE_WAIT_MS=500, LATE_WAIT_LISTS=256,
+    BUFFERS_AHEAD=4096, BAKE_TEXTURES_PLAY_MS=1500, READ_BACK_POOL=0, SCRATCH_IDLE_MS=0,
+    COPY_ASIDE=0, COPY_FIRST=0, TEXTURE_SWEEP_MS=0, EXACT_DRAIN_ASIDE=0, WINDOW_SWEEP_WAIT=1.
+  - From GL0KK 1.1: the button "Update 1.3" at the top right of the home page installs it.
+
+New on 3 December 2026 (late night): GL0KK 1.2
+  - No keys anymore: GL0KK and victory.exe start the game without a key from the owner.
+  - From GL0KK 1.1: the button "Update 1.2" at the top right of the home page installs it.
+
+New on 3 December 2026 (night): GL0KK 1.1
+  - Updates in GL0KK: at the start GL0KK looks at the owner's GitHub page for a newer version.
+    When there is one, the button at the top right of the home page says "Update" with its
+    number: one click downloads it, checks that it is the owner's (signed with the owner's key,
+    its size and checksum), puts it in place and starts GL0KK again. Your settings, keys and
+    saves stay. Without a newer version that button shows "What's new".
+  - More RAM for the game: before PLAY, GL0KK works out what the game will have left (free RAM
+    minus about 21 GB; 19 GB with 1080p). Under 3 GB it lists the programs to close: browsers
+    and background apps (Spotify, OneDrive, Widgets, Roblox ...) ticked, messengers like
+    Discord by choice. Windows, Defender, fan, keyboard/mouse/RGB, audio, VPN and anti-cheat
+    programs are never listed. The tile "RAM while playing" on the home page opens the same
+    list any time.
+  - Next to PLAY: "In-game button hints": Auto, Keyboard or Controller. Keyboard: the game's
+    hints show your keys; Controller: the controller's buttons; Auto (as before): those
+    when a controller is connected as the game starts, else your keys. From the next start.
+  - The game's folder is checked: its four DLLs and its config file must be beside its
+    .exe. GL0KK names a missing file when you pick the folder and before PLAY, instead of the
+    game stopping right at the start.
+  - Controls -> "Vehicle keys": every key in a car and in an aircraft at a glance, with the
+    switch "PC keys in vehicles".
+  - Home page: signs under PLAY (RAM, game files, update); "Recent sessions" leaves out
+    starts that ended within a minute without a frame.
+
+New on 3 December 2026 (evening)
+  - Menus and HUD at the right size with the 1440p output. The game's interface is made for
+    4K; it was laid out on a 2560x1440 surface: 1.5 times too large, cut off at the right and
+    at the bottom, texts over each other. Now the game lays the interface out on a 4K surface
+    and scales it down for the 1440p output, as a layer of its own over the picture.
+    (From VIctory-MA.)
+  - Keyboard like GTA on PC: Controls -> "PC layout" (the keys above). In the driver's seat
+    W and S are gas and brake/reverse, with every layout. With "PC keys in vehicles" on (the
+    PC layout turns it on): in a car the left mouse button shoots, E horn/nitrous, Q radio,
+    H lights, F exit; in an aircraft W/S throttle, A/D turn, numpad 8/5 nose down/up, 4/6
+    roll (without a numpad: I/K nose down/up, J/L roll), G landing gear. The seat is read
+    from the game (from VIctory-MA); System -> "More switches", one line
+    VICTORY_DRIVE_KEYS=0 turns that off.
+  - New page "Quality": the game's own graphics settings as in a PC game, with the presets
+    Low, Medium, High and Custom: textures, shadows, view distance,
+    grass, water reflections, vehicle detail, motion blur, sharpening. GL0KK writes them
+    into the game's settings file of the profile you start, right before the start; as long
+    as you pick nothing there, nothing changes. Measured on RX 9070 XT + 7800X3D in the same
+    scene: shadows are the setting that counts (Medium: about 3,700 instead of 5,200-6,800
+    objects drawn a frame, about 40 instead of 30-36 fps); the others changed little.
+  - Less video memory: in a test with the video memory held to 6 GB (as on an 8 GB card with
+    other programs open) the game ran without errors; textures load later. Graphics -> "VRAM
+    limit" sets it; Graphics -> "1080p" (the lightest profile) needs about 2 GB less RAM.
+  - The thread that hands the work to the graphics card asks Windows less often which memory
+    the game wrote: ranges Windows refused to answer for are not asked again for 64 frames
+    (from VIctory-MA). Measured on RX 9070 XT + 7800X3D on the same walk: 22.5 instead of
+    23.9 ms of that thread's time a frame. Where the graphics card is the limit the fps stay
+    the same; where this thread holds the frame up (the slowest moments in the city), it
+    leaves more room. To turn it off: System -> "More switches", VICTORY_REFUSED_KEEP=0.
+  - After this update GL0KK prepares the shaders once more (a few minutes).
+
+New on 3 December 2026
+  - Trees and objects: no more see-through "ghost" trees, trees that show up late, or trees you
+    cannot see but crash into (AMD Radeon; tested on an RX 9070 XT). About 1,000 views a frame
+    through which the graphics card reads the game's data were left empty when that data did
+    not begin on a 16-byte boundary; among them were the lists that say which trees are drawn,
+    so the card read zeros there. Now they show the right data (from VIctory-MA). Measured
+    from the same save on the same walk: 0 instead of about 950 empty views a frame, no fps
+    lost (29.6 against 27.9). To compare: System -> "More switches", one line
+    VICTORY_LIST_VIEW_TWINS=0 turns it off again.
+  - The game's button hints show keyboard keys when no controller is connected as the game
+    starts: the keys set in GL0KK under "Controls" (the first key of each button; with the
+    mouse on, the camera hints keep the stick picture). With a controller connected, the
+    controller's buttons as before. Decided at the start: after switching between keyboard and controller,
+    start the game again. (From VIctory-MA.) System -> "More switches":
+    VICTORY_KEY_PROMPTS=1 shows keys always, VICTORY_KEY_PROMPTS=0 never.
+  - After this update GL0KK prepares the shaders once more (a few minutes).
+
+New on 2 December 2026 (evening)
+  - Keys: the game starts only with a key from the owner, made for your PC (see "Your key");
+    GL0KK asks for it once. victory.exe checks it too.
+  - More fps in the city on processors with 16 or more threads (e.g. Ryzen 7 7800X3D): the
+    game's draw lists are translated by 12 threads instead of 8. Measured from the same save
+    on the same walk: about 34.5 instead of 30.5 fps, and only a third as many frames over
+    50 ms.
+  - DLSS for NVIDIA GeForce RTX cards: at the first PLAY, GL0KK offers to download NVIDIA's
+    Streamline SDK once (263 MB, from NVIDIA's GitHub page; NVIDIA's licence applies, so it
+    cannot be in this package). The download is checked against NVIDIA's release (SHA-256),
+    every file against NVIDIA's signature, and kept in AppData\Local\foxhound\streamline.
+    Then DLSS Balanced is on; under Graphics: DLSS Quality, Native (DLAA) or Performance, and
+    DLSS frame generation on RTX 40 and 50 (3x and 4x on RTX 50). Later: pick a DLSS entry
+    ("... - download") under Graphics -> Upscaling or Frame generation, or System -> NVIDIA
+    Streamline -> Change. Download, checks and loading were tested; the developer's PC has an
+    AMD card, so please report how DLSS runs on yours.
+  - "Tree fix" is now On by default (Graphics -> Details): the draw lists the game computes on
+    the graphics card (which trees, bushes and objects it draws) are read again after each of
+    its computations; before, a list could be read before it was finished, and trees and
+    objects were missing for a frame. Measured from the same save on the same walk: 15 % less
+    flicker, no fps lost (27.1 against 26.2). Nothing to switch, and no new shader translation.
+  - Fewer long frames while playing: an object that fades between its levels of detail needs
+    a pipeline of its own, made the first time that fade shows. The game waited for it, up to
+    half a second; in a 52-minute session that caused most frames over 100 ms. Now it is made
+    in the background, and for those few frames the object is drawn as before. Measured from
+    the same save on the same walk: 0.9 instead of 5.6 frames over 100 ms a minute, 4 % instead
+    of 9 % of frames over 50 ms, and about 10 % less time a frame in the same scenes.
+  - After this update GL0KK prepares the shaders once more (about 8 minutes); the pipelines
+    are already built.
+  - Textures and roads that load late: the graphics card's memory is the limit. Programs open
+    beside the game (browser, Discord, recording software) take part of it: in a test they held
+    4.7 GB of a 16 GB card, and the game got 11.9 GB instead of about 13 GB. Close them while
+    playing, or turn off their hardware acceleration.
+
+New on 2 December 2026 (afternoon)
+  - Trees and plants that flickered: the game fades an object between its levels of detail by
+    drawing both with complementary pixel patterns (its sample mask). foxhound ignored that mask,
+    so both levels were drawn completely on top of each other while they faded, 25 to 200 draws
+    a frame. Now those draws keep only the pixels the game asks for. (From
+    mandy/leonida and VIctory-NVIDIA, two other forks of the same layer.) To compare:
+    System -> "More switches", one line VICTORY_SAMPLE_MASK=0 turns it off again.
+  - The first time an object fades, its pixel shader is made once in this form: a short stutter
+    in the first minutes, then it comes from the cache.
+  - Ground meshes the game counts itself (records of the form (n, 0, 0)) are drawn again (from
+    VIctory-xmem: there they left beaches black).
+  - Full video memory: idle textures in nearly empty blocks are let go, so new ones fit again
+    (measured with the video memory held at 12 GB: 35 instead of 33 fps, about 40 % fewer
+    frames over 50 ms).
+  - After this update GL0KK translates the shaders once (about 10 minutes) and builds the
+    pipelines (about 10 minutes).
+
+Tips
+  - Lots of free RAM = less stutter and sharper textures. The game itself needs about 20 GB.
+    Close your browser while playing: GL0KK asks at the start when RAM is short. With 32 GB
+    it is tight (textures load later); 64 GB solves it completely.
+  - System -> "Direct constants" (already on for Radeon RX 9000, test it yourself on other
+    cards): measured on RX 9070 XT + 7800X3D, 30 instead of 24 fps in the game (60 instead
+    of 48 with frame generation), less CPU load.
+  - Best picture on a card with 16 GB (tested on RX 9070 XT + 7800X3D, walks of 45 and 60
+    minutes): Graphics -> Upscaling "FSR 4 · Quality", Frame generation "AMD FSR 3", Frame rate
+    "60". The game then makes about 33-35 fps (the graphics card is the limit), about twice as
+    many on the screen with frame generation.
+  - Graphics -> Details -> "Tree fix": On (the default) against flickering trees and objects.
+    Off is the old way (in some places 1-2 fps faster, but trees can miss a frame); Strong
+    draws each on its own and is slower.
+  - System -> "Flicker watch" (on): the log notes every 5 seconds in which parts of the picture
+    blinked (trees, objects) or textures came late, missing or wrong; the report lists those
+    moments with their times and how the blinking looked ("Texture trouble and flicker").
+    Measured: standing still, trees hardly ever blink. While the camera turns, distant trees
+    and objects can be missing for a single frame; the upscaling (Balanced, Quality, Native,
+    FSR 3.1) and "Direct constants" do not change that. Not solved yet.
+  - Live: FPS as on the screen, stutter, bottleneck, CPU, GPU, VRAM, RAM; in-game overlay;
+    reports.
+  - Saves: four profiles with play time and FPS.
+  - Problems: in GL0KK under System, click "Logs"; the newest log helps to find the cause.
+
+Licences
+  foxhound and GL0KK: GPL-3.0 (LICENSE); the source code is in source.zip.
+  AMD FidelityFX (the DLLs in the folder fidelityfx): AMD's licence, see fidelityfx\AMD-License.md.
+  Others: THIRD_PARTY_NOTICES.md.

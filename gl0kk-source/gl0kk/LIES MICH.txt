@@ -1,0 +1,45 @@
+GL0KK + foxhound
+================
+
+Was ist das?
+  GL0KK ist ein Game-Launcher fuer foxhound. foxhound laesst deine eigene Kopie des Spiels
+  auf dem PC laufen. SPIELDATEIEN SIND NICHT DABEI: du brauchst deine eigene Kopie
+  (den Ordner mit der .exe des Spiels).
+
+Was du brauchst
+  - Windows 11 oder 10 (64 Bit), ein Prozessor mit AVX2, eine SSD
+  - 32 GB RAM oder mehr; die Auslagerungsdatei von Windows verwalten lassen (Standard)
+  - eine Grafikkarte mit 12 GB oder mehr (am besten AMD Radeon RX 9000: FSR 4)
+  - deine eigene Kopie des Spiels, in der Fassung, die foxhound kann (dieselbe wie bei dem, von
+    dem du dieses Paket hast)
+
+Installieren
+  1. Den Ordner GL0KK-foxhound aus der ZIP irgendwohin entpacken, z. B. nach C:\Spiele.
+     Alles zusammen lassen: GL0KK.exe, victory.exe und der Ordner fidelityfx.
+  2. GL0KK.exe starten. Beim ersten Start den Ordner des Spiels waehlen (den mit seiner .exe).
+     GL0KK legt eine Verknuepfung "GL0KK" auf den Desktop.
+  3. Auf der Startseite das Schnell-Profil "Stream 30+" klicken: AMD FSR 4 rechnet das Bild hoch,
+     Frame Generation zeigt doppelt so viele Bilder.
+  4. SPIELEN. Beim allerersten Start werden die Shader uebersetzt: einige Minuten, nur einmal
+     (und einmal nach jeder neuen victory.exe).
+
+Im Spiel
+  F1            Pause-Menue: zurueck, neu starten, beenden, Liste der Tasten, Maus-Empfindlichkeit
+  Strg+Alt+M    Markierung in der Aufnahme (steht spaeter im Bericht)
+  Tastatur und Maus: in GL0KK unter "Steuerung" auf "PC-Layout" klicken. Zeigt das Spiel X, Y oder
+  B, drueckst du dieselbe Taste; A ist die Leertaste. Ein Controller geht gleichzeitig.
+
+Tipps
+  - Viel freier RAM = weniger Ruckler und schaerfere Texturen. Das Spiel selbst braucht etwa 20 GB.
+    Browser beim Spielen schliessen: GL0KK fragt beim Start, wenn es knapp ist. Mit 32 GB RAM ist
+    es knapp (Texturen laden spaeter); 64 GB loesen das ganz.
+  - System -> "Konstanten direkt" (auf Radeon RX 9000 schon an, sonst selbst testen): auf RX 9070 XT + 7800X3D gemessen
+    30 statt 24 fps im Spiel (60 statt 48 mit Frame Generation), weniger Prozessor-Last.
+  - Live: FPS, Ruckler, Engpass, CPU, GPU, VRAM, RAM; Overlay im Spiel; Berichte.
+  - Spielstaende: vier Profile mit Spielzeit und FPS.
+  - Probleme: in GL0KK unter System auf "Logs"; das neueste Log hilft beim Suchen.
+
+Lizenzen
+  foxhound und GL0KK: GPL-3.0 (LICENSE); der Quellcode liegt in quellcode.zip.
+  AMD FidelityFX (die DLLs im Ordner fidelityfx): AMDs Lizenz, siehe fidelityfx\AMD-Lizenz.md.
+  Weitere: THIRD_PARTY_NOTICES.md.
